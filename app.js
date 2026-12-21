@@ -30,7 +30,7 @@ app.use ('/uploads', express.static (require ('./src/config/uploadDir')));
 
 // Routes
 // app.use ('/api', indexRouter);
-app.use('/api', require('./src/routes'));
+app.use('/api', require('./src/routes/index'));
 
 // Register after all routes
 app.use (errorHandler);
