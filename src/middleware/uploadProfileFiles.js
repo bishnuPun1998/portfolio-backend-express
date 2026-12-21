@@ -3,8 +3,8 @@ const path = require ('path');
 const fs = require ('fs');
 const crypto = require ('crypto');
 
-const IMAGE_DIR = path.join (__dirname, '..', 'uploads', 'profile-images');
-const RESUME_DIR = path.join (__dirname, '..', 'uploads', 'resumes');
+const IMAGE_DIR = path.join (require ('../config/uploadDir'), 'profile-images');
+const RESUME_DIR = path.join (require ('../config/uploadDir'), 'resumes');
 fs.mkdirSync (IMAGE_DIR, {recursive: true});
 fs.mkdirSync (RESUME_DIR, {recursive: true});
 

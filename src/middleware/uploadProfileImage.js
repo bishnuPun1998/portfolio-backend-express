@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 
-const UPLOAD_DIR = path.join(__dirname, '..', 'uploads', 'profile-images');
+const UPLOAD_DIR = path.join(require('../config/uploadDir'), 'profile-images');
 fs.mkdirSync(UPLOAD_DIR, {recursive: true});
 
 const EXT_BY_MIME = {

@@ -31,9 +31,9 @@ const {IMAGE_DIR, RESUME_DIR} = require ('../middleware/uploadProfileFiles');
 const IMAGE_URL_PREFIX = '/uploads/profile-images';
 
 // delete a stored image file (basename() blocks path traversal)
-function removeFile (fileName) {
+function removeFile (fileName, dir = UPLOAD_DIR) {
   if (!fileName) return;
-  fs.unlink (path.join (UPLOAD_DIR, path.basename (fileName)), () => {});
+  fs.unlink (path.join (dir, path.basename (fileName)), () => {});
 }
 // Never let the client set these through req.body
 function sanitize (data) {
