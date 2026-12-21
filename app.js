@@ -14,7 +14,7 @@ const errorHandler = require ('./src/middleware/errorHandler');
 // Middleware
 app.use (
   cors ({
-    origin: 'http://localhost:4200',
+    origin: (process.env.CORS_ORIGIN || 'http://localhost:4200').split (','),
   })
 );
 
@@ -25,7 +25,7 @@ app.use (cookieParser ());
 
 // Serve uploaded files
 // app.use ('/uploads', express.static (path.join (__dirname, 'uploads')));
-app.use ('/uploads', express.static (path.join (__dirname, 'src', 'uploads')));
+app.use ('/uploads', express.static (require ('./src/config/uploadDir')));
 
 
 // Routes
