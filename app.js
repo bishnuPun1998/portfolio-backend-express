@@ -14,7 +14,7 @@ const errorHandler = require ('./src/middleware/errorHandler');
 // Middleware
 app.use (
   cors ({
-    origin: (process.env.CORS_ORIGIN || 'http://localhost:4200').split (','),
+    origin: (process.env.CORS_ORIGIN || 'https://your-frontend.netlify.app' ||  'http://localhost:4200').split (','),
   })
 );
 
